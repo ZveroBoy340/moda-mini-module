@@ -1,0 +1,75 @@
+{
+  "id": "9a653ea9-7606-4984-8b97-4095a4d39ee7",
+  "name": "Moda Mini Module Local",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://bbe-marketing",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "admin_username",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "admin_app_password",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "user_username",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "user_app_password",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "stylist_id",
+      "value": "1",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "celebrity_id",
+      "value": "1",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "rep_id",
+      "value": "1",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "search_term",
+      "value": "alex",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "celebrity_name_filter",
+      "value": "Jamie",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "new_celebrity_name",
+      "value": "Moda Test Celebrity",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-03-04T10:29:06.867012Z",
+  "_postman_exported_using": "OpenAI"
+}

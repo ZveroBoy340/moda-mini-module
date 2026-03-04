@@ -1,0 +1,1104 @@
+{
+  "info": {
+    "_postman_id": "894a7e3c-e66e-43cc-ab5c-995fd00f5a83",
+    "name": "Moda Mini Module API Tests",
+    "description": "Postman collection for the Moda WordPress plugin REST API. Includes public reads, admin write tests, guest denial tests, and non-admin denial tests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://bbe-marketing"
+    },
+    {
+      "key": "admin_username",
+      "value": ""
+    },
+    {
+      "key": "admin_app_password",
+      "value": ""
+    },
+    {
+      "key": "user_username",
+      "value": ""
+    },
+    {
+      "key": "user_app_password",
+      "value": ""
+    },
+    {
+      "key": "stylist_id",
+      "value": "1"
+    },
+    {
+      "key": "celebrity_id",
+      "value": "1"
+    },
+    {
+      "key": "rep_id",
+      "value": "1"
+    },
+    {
+      "key": "search_term",
+      "value": "alex"
+    },
+    {
+      "key": "celebrity_name_filter",
+      "value": "Zendaya"
+    },
+    {
+      "key": "new_celebrity_name",
+      "value": "Moda Test Celebrity"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Public read endpoints",
+      "description": "These endpoints are public in the plugin and should work without authentication.",
+      "item": [
+        {
+          "name": "List stylists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists?per_page=10&page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Public endpoint. Expected 200."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Has pagination shape', function () {",
+                  "  pm.expect(json).to.have.property('items');",
+                  "  pm.expect(json).to.have.property('total');",
+                  "  pm.expect(json).to.have.property('page');",
+                  "  pm.expect(json).to.have.property('per_page');",
+                  "  pm.expect(json).to.have.property('pages');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search stylists by name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists?q={{search_term}}&per_page=10&page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "{{search_term}}"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Public endpoint. Searches by stylist name."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filter stylists by celebrity name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists?celebrity={{celebrity_name_filter}}&per_page=10&page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists"
+              ],
+              "query": [
+                {
+                  "key": "celebrity",
+                  "value": "{{celebrity_name_filter}}"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Public endpoint. Filters stylists by celebrity full name."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get stylist detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}"
+              ]
+            },
+            "description": "Public endpoint. Reads one stylist with reps and celebrities arrays."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Has nested arrays', function () {",
+                  "  pm.expect(json).to.have.property('reps');",
+                  "  pm.expect(json).to.have.property('celebrities');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Admin write endpoints",
+      "description": "These requests use Basic Auth with a WordPress Application Password for an administrator.",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          {
+            "key": "username",
+            "value": "{{admin_username}}",
+            "type": "string"
+          },
+          {
+            "key": "password",
+            "value": "{{admin_app_password}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Create stylist (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists"
+              ]
+            },
+            "description": "Admin-only endpoint. Creates a stylist and stores id into {{stylist_id}}.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{admin_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_app_password}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Alex Rivera\",\n  \"email\": \"alex.rivera@example.com\",\n  \"phone\": \"+1 555 100 2000\",\n  \"instagram\": \"@alexriverastyle\",\n  \"website\": \"https://example.com/alex-rivera\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "if (json.id) { pm.collectionVariables.set('stylist_id', String(json.id)); }",
+                  "pm.test('Stylist id saved', function () { pm.expect(pm.collectionVariables.get('stylist_id')).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update stylist (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}"
+              ]
+            },
+            "description": "Admin-only endpoint. Updates an existing stylist.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{admin_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_app_password}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Alex Rivera Updated\",\n  \"phone\": \"+1 555 100 9999\",\n  \"instagram\": \"@alexriveraupdated\",\n  \"website\": \"https://example.com/alex-rivera-updated\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create stylist validation error (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists"
+              ]
+            },
+            "description": "Admin-only negative test. Should fail validation and return 400.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{admin_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_app_password}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"\",\n  \"email\": \"not-an-email\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Attach celebrity by existing id (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}/celebrities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}",
+                "celebrities"
+              ]
+            },
+            "description": "Admin-only endpoint. Uses an already known celebrity id.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{admin_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_app_password}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"celebrity_id\": \"{{celebrity_id}}\",\n  \"notes\": \"Met Gala 2023\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.celebrity_id) { pm.collectionVariables.set('celebrity_id', String(json.celebrity_id)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Attach celebrity by name (create if not found) (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}/celebrities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}",
+                "celebrities"
+              ]
+            },
+            "description": "Admin-only endpoint. Creates the celebrity if it does not exist and saves id into {{celebrity_id}}.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{admin_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_app_password}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"celebrity_name\": \"{{new_celebrity_name}}\",\n  \"industry\": \"Film/TV\",\n  \"notes\": \"Awards season fitting\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.celebrity_id) { pm.collectionVariables.set('celebrity_id', String(json.celebrity_id)); }",
+                  "pm.test('Celebrity id saved', function () { pm.expect(pm.collectionVariables.get('celebrity_id')).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add rep (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}/reps",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}",
+                "reps"
+              ]
+            },
+            "description": "Admin-only endpoint. Creates a rep and stores id into {{rep_id}}.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{admin_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_app_password}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rep_name\": \"Jordan Blake\",\n  \"company\": \"Global Talent Agency\",\n  \"rep_email\": \"jordan.blake@example.com\",\n  \"rep_phone\": \"+1 555 200 3000\",\n  \"territory\": \"Global\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "if (json.id) { pm.collectionVariables.set('rep_id', String(json.id)); }",
+                  "pm.test('Rep id saved', function () { pm.expect(pm.collectionVariables.get('rep_id')).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get stylist detail after writes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}"
+              ]
+            },
+            "description": "Public read, but useful after create/update/attach/add to verify final state."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete rep (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/reps/{{rep_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "reps",
+                "{{rep_id}}"
+              ]
+            },
+            "description": "Admin-only endpoint. Deletes the rep referenced by {{rep_id}}.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{admin_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_app_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detach celebrity (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}/celebrities/{{celebrity_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}",
+                "celebrities",
+                "{{celebrity_id}}"
+              ]
+            },
+            "description": "Admin-only endpoint. Deletes the stylist/celebrity relationship.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{admin_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_app_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Guest negative tests",
+      "description": "These requests use no auth and should fail on admin-only endpoints.",
+      "item": [
+        {
+          "name": "Guest create stylist -> 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists"
+              ]
+            },
+            "description": "No authentication. Expected 401.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Guest Should Fail\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest add rep -> 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}/reps",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}",
+                "reps"
+              ]
+            },
+            "description": "No authentication. Expected 401.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rep_name\": \"Guest Rep Fail\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest attach celebrity -> 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}/celebrities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}",
+                "celebrities"
+              ]
+            },
+            "description": "No authentication. Expected 401.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"celebrity_name\": \"Guest Celebrity Fail\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Non-admin negative tests",
+      "description": "These requests use a normal user account with an Application Password and should fail with 403.",
+      "item": [
+        {
+          "name": "Non-admin create stylist -> 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists"
+              ]
+            },
+            "description": "Authenticated as a non-admin user. Expected 403.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{user_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{user_app_password}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Editor Should Fail\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Non-admin add rep -> 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/stylists/{{stylist_id}}/reps",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "stylists",
+                "{{stylist_id}}",
+                "reps"
+              ]
+            },
+            "description": "Authenticated as a non-admin user. Expected 403.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{user_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{user_app_password}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rep_name\": \"Editor Rep Fail\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Non-admin delete rep -> 403",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wp-json/moda/v1/reps/{{rep_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wp-json",
+                "moda",
+                "v1",
+                "reps",
+                "{{rep_id}}"
+              ]
+            },
+            "description": "Authenticated as a non-admin user. Expected 403.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{user_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{user_app_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
