@@ -82,6 +82,18 @@ Available arguments:
 - `--reps=` number of reps to create
 - `--truncate=1` clear existing Moda tables before seeding
 
+If the wp command is not available, download wp-cli.phar into the root directory of your WordPress installation:
+
+```bash
+curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+```
+
+Then run the seed command like this:
+
+```bash
+php wp-cli.phar moda seed --stylists=2000 --celebs=5000 --links=30000 --reps=3000 --truncate=1
+```
+
 ## REST API examples
 
 List stylists:
